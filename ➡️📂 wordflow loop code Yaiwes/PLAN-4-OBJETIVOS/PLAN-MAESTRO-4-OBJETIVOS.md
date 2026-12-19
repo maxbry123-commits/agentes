@@ -204,6 +204,32 @@ REUTILIZAR como plantilla (NO inventar formato):
   `Seals team YAIWES/dag_schema.yaml`
 Producir `skills_schema/<nombre>.dag.yaml` con:
   objective, acceptance[], tools[], evidence[], work_surface
+
+FORMATO DE SALIDA AI OBLIGATORIO PARA SKILL 01 Y SKILL 02:
+  - `skills_schema/impeccable.output.yaml`
+  - `skills_schema/frontend-design.output.yaml`
+  - formato matricial/estructurado: campo, tipo, required, valor, evidence_ref
+  - texto libre solo cuando el campo lo requiera
+  - null/[] para no aplica; prohibido completar huecos por suposicion
+  - tools/workflows/pools/subagentes/memoria: SOLO los reales usados o detectados
+  - checklist de integridad obligatorio antes de PASS
+  - NO PASS WITHOUT EVIDENCE
+  - NO CLOSE WITHOUT ORACLE
+  - salida pensada para lectura AI compacta, no para presentacion humana
+
+APORTE DE LOS 2 SKILLS:
+  Skill 01 Impeccable:
+    contexto real -> brief -> comando/playbook real -> cambio UI -> render ->
+    verificacion -> gap/fix -> evidencia.
+  Skill 02 Frontend Design:
+    subject/audience/job -> plan color/tipo/layout/principios -> revision de
+    defaults genericos -> build -> critica -> gap/fix -> evidencia.
+
+RESUMEN HUMANO/OPERATIVO DEL OBJETIVO 1:
+  `PLAN-4-OBJETIVOS/OBJETIVO-1-MICRO-RESUMEN-SISTEMA.md`
+  Debe usar micro-resumenes + microflujos transversales horizontales y
+  conclusiones segmentadas; no sustituye los contratos AI.
+
 PASS: cada schema valida contra el validador DAG existente; 1 test por schema.
 PARCHE: schemas independientes - si uno falla, los demas siguen.
 
@@ -266,6 +292,17 @@ PASS: nota escrita en el readme arquitectura de cada repo afectado + Crazy Wall.
 ---
 
 ## OBJETIVO 2 - CERRAR WORDFLOW LOOP CODE YAIWES
+
+RESUMEN HUMANO/OPERATIVO DEL OBJETIVO 2:
+  `PLAN-4-OBJETIVOS/OBJETIVO-2-MICRO-RESUMEN-SISTEMA.md`
+  Formato: bloques tipo indice de libro + micro resumen + microflujo transversal
+  horizontal + conclusion segmentada de funciones, workflow, loop/bucles y cierre.
+  Regla: describir SOLO mecanismos reales del proyecto; no inventar tools,
+  workflows, pools, memoria ni subagentes.
+
+MICROFLUJO GLOBAL CANONICO:
+  OBJETIVO -> KERNEL -> DECIDIR -> WORKFLOW REAL -> RECURSOS REALES ->
+  EJECUTAR -> OBSERVAR -> VERIFICAR -> EVIDENCIA -> CERRAR
 
 ### SALIDA 4 - Doble raiz + reorganizacion de raiz
 4.1 Carpeta 1 = `<E> wordflow loop code Yaiwes` (kernel Python real).
