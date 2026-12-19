@@ -1,0 +1,141 @@
+# YAIWES · Skill 02 · Frontend Design
+schema_version: "1.0.0"
+kind: "skill_output_contract"
+language: "es"
+source:
+  skill_id: "frontend-design"
+  upstream: "anthropics/skills"
+  local_source: "Skills agente/skill-design-anthropic/skills/frontend-design/SKILL.md"
+  local_source_status: "VERIFIED_PRESENT"
+
+output_policy:
+  audience: "AI"
+  format: "structured_only"
+  free_text: "ONLY_WHEN_FIELD_REQUIRES_IT"
+  null_policy: "Usar null o [] cuando no aplique. No inventar."
+  components_policy: "Registrar solo tools, workflows, pools, subagentes y memoria realmente usados o detectados."
+  evidence_policy: "NO_PASS_WITHOUT_EVIDENCE"
+
+table_identity:
+  columns: [field, type, required, value, evidence_ref]
+  rows:
+    - [mission_id, string, true, null, null]
+    - [skill_id, string, true, "frontend-design", "anthropics/skills"]
+    - [status, enum, true, null, null]
+    - [goal_verbatim, string, true, null, null]
+    - [target, string, true, null, null]
+    - [work_surface, string, true, "frontend", null]
+    - [input_hash, string, true, null, null]
+    - [evidence_hash, string, true, null, null]
+
+table_brief:
+  columns: [field, type, required, value, evidence_ref]
+  rows:
+    - [subject, string, true, null, null]
+    - [audience, string, true, null, null]
+    - [primary_job, string, true, null, null]
+    - [brief_constraints, array, true, [], null]
+    - [existing_product_truth, array, true, [], null]
+    - [target_files, array, true, [], null]
+
+table_design_plan:
+  columns: [field, type, required, value, evidence_ref]
+  rows:
+    - [palette_4_to_6_named_hex, array, true, [], null]
+    - [typefaces_and_roles, array, true, [], null]
+    - [type_scale, array, true, [], null]
+    - [layout_concept, string, true, null, null]
+    - [alignment, enum, true, null, null]
+    - [principles, array, true, [], null]
+    - [visual_structure_rules, array, true, [], null]
+    - [motion_rules, array, true, [], null]
+    - [copy_rules, array, true, [], null]
+
+real_process:
+  micro_flow: "BRIEF REAL → SUJETO/AUDIENCIA/TRABAJO → PLAN COLOR/TIPO/LAYOUT/PRINCIPIOS → REVISAR CONTRA BRIEF → CORREGIR DEFAULTS GENÉRICOS → CONSTRUIR → CRITICAR → EVIDENCIA → PASS"
+  loop: "PLAN → REVISAR → ¿GENÉRICO? → SÍ: REVISAR DECISIÓN → CONSTRUIR → CRITICAR → GAP → FIX → RETEST → PASS"
+
+table_uniqueness_review:
+  columns: [check, status, evidence_ref]
+  rows:
+    - [design_grounded_in_subject, NOT_RUN, null]
+    - [palette_is_brief_specific, NOT_RUN, null]
+    - [typography_is_deliberate, NOT_RUN, null]
+    - [layout_is_brief_specific, NOT_RUN, null]
+    - [generic_ai_defaults_reviewed, NOT_RUN, null]
+    - [unnecessary_decoration_removed, NOT_RUN, null]
+
+table_product_quality:
+  columns: [check, status, evidence_ref]
+  rows:
+    - [responsive_mobile, NOT_RUN, null]
+    - [visible_keyboard_focus, NOT_RUN, null]
+    - [reduced_motion_respected, NOT_RUN, null]
+    - [visual_accessibility, NOT_RUN, null]
+    - [line_length_reasonable, NOT_RUN, null]
+    - [copy_active_voice, NOT_RUN, null]
+    - [action_names_consistent, NOT_RUN, null]
+    - [error_states_actionable, NOT_RUN, null]
+    - [empty_states_actionable, NOT_RUN, null]
+    - [css_specificity_conflicts_checked, NOT_RUN, null]
+    - [render_or_screenshot_reviewed_when_available, NOT_RUN, null]
+
+table_execution:
+  columns: [field, type, required, value, evidence_ref]
+  rows:
+    - [files_read, array, true, [], null]
+    - [files_touched, array, true, [], null]
+    - [tools_used_real, array, true, [], null]
+    - [workflows_used_real, array, true, [], null]
+    - [subagents_used_real, array, true, [], null]
+    - [pools_used_real, array, true, [], null]
+    - [commands_executed, array, true, [], null]
+    - [artifacts_created, array, true, [], null]
+    - [errors, array, true, [], null]
+    - [warnings, array, true, [], null]
+    - [gaps, array, true, [], null]
+    - [fixes, array, true, [], null]
+    - [retries, integer, true, 0, null]
+
+table_result:
+  columns: [field, type, required, value, evidence_ref]
+  rows:
+    - [summary, string_max_500, true, null, null]
+    - [acceptance, array, true, [], null]
+    - [acceptance_passed, boolean, true, false, null]
+    - [oracle_result, enum, true, NOT_RUN, null]
+    - [output_artifacts, array, true, [], null]
+    - [next_action, string_or_null, false, null, null]
+    - [blocked_reason, string_or_null, false, null, null]
+
+integrity_checklist:
+  - {id: F01, check: "goal_verbatim_present", required: true, status: false}
+  - {id: F02, check: "subject_audience_primary_job_present", required: true, status: false}
+  - {id: F03, check: "design_plan_complete", required: true, status: false}
+  - {id: F04, check: "uniqueness_review_complete", required: true, status: false}
+  - {id: F05, check: "acceptance_all_evaluated", required: true, status: false}
+  - {id: F06, check: "source_refs_present", required: true, status: false}
+  - {id: F07, check: "tools_are_real_not_invented", required: true, status: false}
+  - {id: F08, check: "workflows_are_real_not_invented", required: true, status: false}
+  - {id: F09, check: "no_invented_components", required: true, status: false}
+  - {id: F10, check: "files_touched_recorded", required: true, status: false}
+  - {id: F11, check: "responsive_verified", required: true, status: false}
+  - {id: F12, check: "accessibility_verified", required: true, status: false}
+  - {id: F13, check: "copy_and_error_states_verified", required: true, status: false}
+  - {id: F14, check: "gaps_and_fixes_recorded", required: true, status: false}
+  - {id: F15, check: "errors_not_hidden", required: true, status: false}
+  - {id: F16, check: "evidence_present", required: true, status: false}
+  - {id: F17, check: "evidence_hash_present", required: true, status: false}
+  - {id: F18, check: "no_pass_without_evidence", required: true, status: false}
+  - {id: F19, check: "no_mutation_without_auth", required: true, status: false}
+  - {id: F20, check: "no_close_without_oracle", required: true, status: false}
+  - {id: F21, check: "no_replay_without_same_input_hash", required: true, status: false}
+  - {id: F22, check: "one_writer_per_resource", required: true, status: false}
+  - {id: F23, check: "final_status_consistent", required: true, status: false}
+  - {id: F24, check: "all_required_fields_present", required: true, status: false}
+  - {id: F25, check: "no_ambiguous_free_text", required: true, status: false}
+  - {id: F26, check: "compact_context_complete", required: true, status: false}
+
+final_gate:
+  pass_rule: "ALL_REQUIRED_CHECKS_TRUE_AND_ORACLE_PASS"
+  fail_rule: "ANY_REQUIRED_FALSE_OR_MISSING_EVIDENCE => NOT_READY"
