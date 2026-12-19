@@ -1,0 +1,176 @@
+# YAIWES · Skill 01 · Impeccable
+schema_version: "1.0.0"
+kind: "skill_output_contract"
+language: "es"
+source:
+  skill_id: "impeccable"
+  upstream: "pbakaus/impeccable"
+  source_file: "skill/SKILL.src.md"
+  local_source_status: "NOT_VERIFIED_AS_VENDORED"
+  rule: "No afirmar instalación local hasta verificar árbol real."
+
+output_policy:
+  audience: "AI"
+  format: "structured_only"
+  free_text: "ONLY_WHEN_FIELD_REQUIRES_IT"
+  null_policy: "Usar null o [] cuando no aplique. No inventar."
+  components_policy: "Registrar solo tools, workflows, pools, subagentes y memoria realmente usados o detectados."
+  evidence_policy: "NO_PASS_WITHOUT_EVIDENCE"
+
+table_identity:
+  columns: [field, type, required, value, evidence_ref]
+  rows:
+    - [mission_id, string, true, null, null]
+    - [skill_id, string, true, "impeccable", "pbakaus/impeccable"]
+    - [status, enum, true, null, null]
+    - [goal_verbatim, string, true, null, null]
+    - [target, string, true, null, null]
+    - [work_surface, string, true, "frontend", null]
+    - [input_hash, string, true, null, null]
+    - [evidence_hash, string, true, null, null]
+
+table_context:
+  columns: [field, type, required, value, evidence_ref]
+  rows:
+    - [project_context_loaded, boolean, true, false, null]
+    - [product_md_ref, string_or_null, false, null, null]
+    - [design_md_ref, string_or_null, false, null, null]
+    - [target_files, array, true, [], null]
+    - [brief_constraints, array, true, [], null]
+    - [existing_identity_preserved, boolean_or_null, false, null, null]
+    - [surface_mode, enum, true, null, null]
+    - [command_real, string, true, null, null]
+
+allowed_surface_mode:
+  - PERSUADE
+  - OPERATE
+  - READ
+  - EXPERIENCE
+
+table_design_decisions:
+  columns: [field, type, required, value, evidence_ref]
+  rows:
+    - [intent, enum, true, null, null]
+    - [brief_wins_checked, boolean, true, false, null]
+    - [refinement_or_redesign_semantics_checked, boolean, true, false, null]
+    - [visual_direction, string_or_null, false, null, null]
+    - [layout_decisions, array, false, [], null]
+    - [typography_decisions, array, false, [], null]
+    - [color_decisions, array, false, [], null]
+    - [motion_decisions, array, false, [], null]
+    - [copy_decisions, array, false, [], null]
+    - [responsive_targets, array, true, [], null]
+    - [accessibility_requirements, array, true, [], null]
+
+intent_values:
+  - NEW_WORK
+  - REFINEMENT
+  - REDESIGN
+  - CRITIQUE
+  - AUDIT
+  - POLISH
+  - HARDEN
+  - ADAPT
+  - OPTIMIZE
+  - OTHER_REAL_COMMAND
+
+real_process:
+  micro_flow: "BRIEF → CONTEXTO REAL → PLAYBOOK/COMANDO REAL → CRAFT FLOOR → CAMBIO UI → RENDER → VERIFICACIÓN → FIX SI FALLA → EVIDENCIA → PASS"
+  loop: "CAMBIO → RENDER → OBSERVAR → COMPARAR → GAP → FIX → RERENDER → RETEST → PASS"
+  commands_available:
+    - shape
+    - init
+    - document
+    - extract
+    - critique
+    - audit
+    - polish
+    - bolder
+    - quieter
+    - distill
+    - harden
+    - onboard
+    - animate
+    - colorize
+    - typeset
+    - layout
+    - delight
+    - overdrive
+    - clarify
+    - adapt
+    - optimize
+    - live
+    - generate
+
+table_execution:
+  columns: [field, type, required, value, evidence_ref]
+  rows:
+    - [files_read, array, true, [], null]
+    - [files_touched, array, true, [], null]
+    - [tools_used_real, array, true, [], null]
+    - [workflows_used_real, array, true, [], null]
+    - [subagents_used_real, array, true, [], null]
+    - [pools_used_real, array, true, [], null]
+    - [commands_executed, array, true, [], null]
+    - [artifacts_created, array, true, [], null]
+    - [errors, array, true, [], null]
+    - [warnings, array, true, [], null]
+    - [gaps, array, true, [], null]
+    - [fixes, array, true, [], null]
+    - [retries, integer, true, 0, null]
+
+table_render_verification:
+  columns: [check, required_when_applicable, status, evidence_ref]
+  rows:
+    - [rendered_at_shipped_sizes, true, NOT_RUN, null]
+    - [mobile_verified, true, NOT_RUN, null]
+    - [keyboard_focus_verified, true, NOT_RUN, null]
+    - [reduced_motion_respected, true, NOT_RUN, null]
+    - [visual_accessibility_checked, true, NOT_RUN, null]
+    - [browser_align_checked_if_available, false, NOT_RUN, null]
+    - [browser_view_checked_if_available, false, NOT_RUN, null]
+    - [browser_styles_checked_if_available, false, NOT_RUN, null]
+    - [browser_console_checked_if_available, false, NOT_RUN, null]
+    - [browser_network_checked_if_available, false, NOT_RUN, null]
+    - [screenshot_or_render_evidence_present, true, NOT_RUN, null]
+
+table_result:
+  columns: [field, type, required, value, evidence_ref]
+  rows:
+    - [summary, string_max_500, true, null, null]
+    - [acceptance, array, true, [], null]
+    - [acceptance_passed, boolean, true, false, null]
+    - [oracle_result, enum, true, NOT_RUN, null]
+    - [output_artifacts, array, true, [], null]
+    - [next_action, string_or_null, false, null, null]
+    - [blocked_reason, string_or_null, false, null, null]
+
+integrity_checklist:
+  - {id: I01, check: "goal_verbatim_present", required: true, status: false}
+  - {id: I02, check: "objective_matches_goal", required: true, status: false}
+  - {id: I03, check: "acceptance_all_evaluated", required: true, status: false}
+  - {id: I04, check: "source_refs_present", required: true, status: false}
+  - {id: I05, check: "tools_are_real_not_invented", required: true, status: false}
+  - {id: I06, check: "workflows_are_real_not_invented", required: true, status: false}
+  - {id: I07, check: "no_invented_components", required: true, status: false}
+  - {id: I08, check: "files_touched_recorded", required: true, status: false}
+  - {id: I09, check: "render_verified_when_ui", required: true, status: false}
+  - {id: I10, check: "responsive_verified_when_ui", required: true, status: false}
+  - {id: I11, check: "accessibility_verified_when_ui", required: true, status: false}
+  - {id: I12, check: "gaps_and_fixes_recorded", required: true, status: false}
+  - {id: I13, check: "errors_not_hidden", required: true, status: false}
+  - {id: I14, check: "evidence_present", required: true, status: false}
+  - {id: I15, check: "evidence_hash_present", required: true, status: false}
+  - {id: I16, check: "no_pass_without_evidence", required: true, status: false}
+  - {id: I17, check: "no_mutation_without_auth", required: true, status: false}
+  - {id: I18, check: "no_close_without_oracle", required: true, status: false}
+  - {id: I19, check: "no_replay_without_same_input_hash", required: true, status: false}
+  - {id: I20, check: "one_writer_per_resource", required: true, status: false}
+  - {id: I21, check: "final_status_consistent", required: true, status: false}
+  - {id: I22, check: "all_required_fields_present", required: true, status: false}
+  - {id: I23, check: "no_ambiguous_free_text", required: true, status: false}
+  - {id: I24, check: "compact_context_complete", required: true, status: false}
+
+final_gate:
+  pass_rule: "ALL_REQUIRED_CHECKS_TRUE_AND_ORACLE_PASS"
+  fail_rule: "ANY_REQUIRED_FALSE_OR_MISSING_EVIDENCE => NOT_READY"
