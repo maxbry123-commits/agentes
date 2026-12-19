@@ -1,0 +1,39 @@
+version: "1.0.0"
+skill_id: "impeccable"
+kind: "yaiwes_skill_dag_contract"
+source:
+  upstream: "pbakaus/impeccable"
+  local_source_status: "NOT_VERIFIED_AS_VENDORED"
+objective: "Aplicar la capacidad real de Impeccable a trabajo frontend y devolver una salida verificable."
+work_surface: "frontend"
+acceptance:
+  - "El brief y el target reales están identificados."
+  - "El proceso usado corresponde a una capacidad/comando real de Impeccable."
+  - "Los cambios se verifican mediante render/browser cuando aplique."
+  - "Los gaps, fixes y evidencia quedan registrados."
+  - "La salida valida contra skills_schema/impeccable.output.yaml."
+tools: []
+tools_rule: "Resolver en runtime únicamente tools reales disponibles; no inventar ni rellenar esta lista."
+workflow:
+  steps:
+    - CONTEXT
+    - REAL_PLAYBOOK_OR_COMMAND
+    - CRAFT_FLOOR
+    - UI_CHANGE
+    - RENDER
+    - VERIFY
+    - GAP_FIX_IF_NEEDED
+    - EVIDENCE
+    - ORACLE
+  micro_flow: "BRIEF → CONTEXTO REAL → COMANDO/PLAYBOOK REAL → CAMBIO UI → RENDER → VERIFICAR → GAP/FIX → EVIDENCIA → ORACLE"
+loop:
+  micro_flow: "CAMBIO → RENDER → OBSERVAR → COMPARAR → GAP → FIX → RERENDER → RETEST → PASS"
+output_contract: "skills_schema/impeccable.output.yaml"
+evidence:
+  required: true
+  refs: []
+  hash: null
+fail_closed:
+  no_pass_without_evidence: true
+  no_close_without_oracle: true
+  no_invented_components: true
