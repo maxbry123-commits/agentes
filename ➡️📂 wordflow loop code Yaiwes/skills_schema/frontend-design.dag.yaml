@@ -1,0 +1,40 @@
+version: "1.0.0"
+skill_id: "frontend-design"
+kind: "yaiwes_skill_dag_contract"
+source:
+  upstream: "anthropics/skills"
+  local_source: "Skills agente/skill-design-anthropic/skills/frontend-design/SKILL.md"
+  local_source_status: "VERIFIED_PRESENT"
+objective: "Diseñar o reajustar una interfaz con decisiones visuales específicas del brief y devolver una salida verificable."
+work_surface: "frontend"
+acceptance:
+  - "Subject, audience y primary job están definidos desde el brief real."
+  - "Existe plan explícito de color, tipografía, layout y principios."
+  - "El plan se revisa contra defaults genéricos antes de construir."
+  - "Responsive, accesibilidad y estados relevantes se verifican cuando aplican."
+  - "La salida valida contra skills_schema/frontend-design.output.yaml."
+tools: []
+tools_rule: "Resolver en runtime únicamente tools reales disponibles; no inventar ni rellenar esta lista."
+workflow:
+  steps:
+    - GROUND_IN_SUBJECT
+    - DESIGN_PLAN
+    - REVIEW_AGAINST_BRIEF
+    - REMOVE_GENERIC_DEFAULTS
+    - BUILD
+    - CRITIQUE
+    - GAP_FIX_IF_NEEDED
+    - EVIDENCE
+    - ORACLE
+  micro_flow: "BRIEF → SUJETO/AUDIENCIA/TRABAJO → PLAN VISUAL → REVISAR → BUILD → CRÍTICA → GAP/FIX → EVIDENCIA → ORACLE"
+loop:
+  micro_flow: "PLAN → REVISAR → ¿GENÉRICO? → SÍ: REVISAR DECISIÓN → BUILD → CRITICAR → RETEST → PASS"
+output_contract: "skills_schema/frontend-design.output.yaml"
+evidence:
+  required: true
+  refs: []
+  hash: null
+fail_closed:
+  no_pass_without_evidence: true
+  no_close_without_oracle: true
+  no_invented_components: true
